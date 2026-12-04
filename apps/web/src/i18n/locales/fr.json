@@ -142,6 +142,7 @@
   "createRoom": {
     "title": "Créer une partie",
     "roomNamePlaceholder": "Nom de la partie",
+    "defaultName": "Salon de {{name}}",
     "rounds": "Manches",
     "creating": "Création…",
     "createWithCount": "Créer la partie ({{count}} niveaux)",
@@ -157,7 +158,10 @@
       "no_bot_spawns": "Chaque niveau coop doit contenir au moins un ennemi.",
       "no_player_spawn": "Chaque niveau coop doit contenir un point d'apparition de joueur.",
       "timeout": "Le serveur n'a pas répondu. Veuillez réessayer."
-    }
+    },
+    "hintName": "Entrez un nom de salon pour continuer.",
+    "hintLevels": "Sélectionnez au moins un niveau pour continuer.",
+    "hintNameAndLevels": "Entrez un nom de salon et sélectionnez au moins un niveau."
   },
   "levelSelector": {
     "searchPlaceholder": "Cherche un niveau…",
@@ -174,7 +178,8 @@
     "noLevels": "Aucun niveau trouvé",
     "added": "Ajouté",
     "confirmDelete": "Es-tu sûr de vouloir supprimer ce niveau ?",
-    "play": "Jouer"
+    "play": "Jouer",
+    "randomLevels": "Aléatoire"
   },
   "levelCard": {
     "locked": "Niveau {{id}} verrouillé",

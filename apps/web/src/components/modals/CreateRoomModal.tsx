@@ -29,7 +29,14 @@ export const CreateRoomModal = () => {
   const { user } = useAuth();
   const { addToast } = useToast();
   const [selectedLevels, setSelectedLevels] = useState<number[]>([]);
-  const [roomName, setRoomName] = useState("");
+  // Guests can create rooms too; fall back to their chosen player name (or a
+  // default) when not logged in.
+  const creator =
+    user?.username ?? (storage.getPlayerName()?.trim() || "Player");
+  // Prefilled so picking levels is the only required step.
+  const [roomName, setRoomName] = useState(() =>
+    t("createRoom.defaultName", { name: creator })
+  );
   const [rounds, setRounds] = useState(10);
   const [roomMode, setRoomMode] = useState<RoomMode>("ffa");
   const [isCreating, setIsCreating] = useState(false);
@@ -88,17 +95,26 @@ export const CreateRoomModal = () => {
     };
   }, [socket, startOnlineGame, closeModal, addToast, t]);
 
+  const trimmedName = roomName.trim();
+  const canCreate = trimmedName !== "" && selectedLevels.length > 0;
+  // Tell the user why the create button is disabled instead of leaving them
+  // to guess.
+  const missingHint = canCreate
+    ? null
+    : !trimmedName && selectedLevels.length === 0
+      ? t("createRoom.hintNameAndLevels")
+      : !trimmedName
+        ? t("createRoom.hintName")
+        : t("createRoom.hintLevels");
+
   const handleCreateRoom = () => {
-    if (!roomName || selectedLevels.length === 0) return;
-    if (!socket) return;
+    if (!canCreate || !socket) return;
     setIsCreating(true);
-    // Guests can create rooms too; fall back to their chosen player name (or a
-    // default) when not logged in. The trailing mode arg opts the room into
-    // the pre-game lobby (old clients omit it and play immediately).
-    const creator = user?.username ?? storage.getPlayerName() ?? "Player";
+    // The trailing mode arg opts the room into the pre-game lobby (old
+    // clients omit it and play immediately).
     socket.emit(
       "new-room",
-      roomName,
+      trimmedName,
       rounds,
       selectedLevels,
       creator,
@@ -179,13 +195,21 @@ export const CreateRoomModal = () => {
           />
         </div>
 
-        <div className="flex justify-end gap-3 pt-4">
+        <div className="flex flex-wrap items-center justify-end gap-3 pt-4">
+          {missingHint && !isCreating && (
+            <p
+              role="status"
+              className="mr-auto text-sm font-semibold text-ink-soft"
+            >
+              {missingHint}
+            </p>
+          )}
           <Button variant="ghost" onClick={closeModal} disabled={isCreating}>
             {t("common.cancel")}
           </Button>
           <Button
             variant="green"
-            disabled={!roomName || selectedLevels.length === 0 || isCreating}
+            disabled={!canCreate || isCreating}
             onClick={handleCreateRoom}
           >
             {isCreating

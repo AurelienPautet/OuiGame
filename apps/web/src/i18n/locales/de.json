@@ -140,6 +140,7 @@
   "createRoom": {
     "title": "Raum erstellen",
     "roomNamePlaceholder": "Raumname",
+    "defaultName": "Raum von {{name}}",
     "rounds": "Runden",
     "creating": "Erstelle…",
     "createWithCount": "Raum erstellen ({{count}} Level)",
@@ -155,7 +156,10 @@
       "no_bot_spawns": "Jedes Koop-Level braucht mindestens einen Gegner.",
       "no_player_spawn": "Jedes Koop-Level braucht einen Spieler-Spawnpunkt.",
       "timeout": "Der Server hat nicht geantwortet. Bitte versuche es erneut."
-    }
+    },
+    "hintName": "Gib einen Raumnamen ein, um fortzufahren.",
+    "hintLevels": "Wähle mindestens ein Level aus, um fortzufahren.",
+    "hintNameAndLevels": "Gib einen Raumnamen ein und wähle mindestens ein Level aus."
   },
   "levelSelector": {
     "searchPlaceholder": "Levelnamen durchsuchen…",
@@ -172,7 +176,8 @@
     "noLevels": "Keine Level gefunden",
     "added": "Hinzugefügt",
     "confirmDelete": "Möchtest du diesen Level wirklich löschen?",
-    "play": "Spielen"
+    "play": "Spielen",
+    "randomLevels": "Zufällig"
   },
   "levelCard": {
     "locked": "Level {{id}} gesperrt",
