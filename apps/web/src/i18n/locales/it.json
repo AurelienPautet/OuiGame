@@ -140,6 +140,7 @@
   "createRoom": {
     "title": "Crea Stanza",
     "roomNamePlaceholder": "Nome stanza",
+    "defaultName": "Stanza di {{name}}",
     "rounds": "Round",
     "creating": "Creazione…",
     "createWithCount": "Crea Stanza ({{count}} livelli)",
@@ -155,7 +156,10 @@
       "no_bot_spawns": "Ogni livello coop deve avere almeno un nemico.",
       "no_player_spawn": "Ogni livello coop deve avere un punto di spawn del giocatore.",
       "timeout": "Il server non ha risposto. Riprova."
-    }
+    },
+    "hintName": "Inserisci un nome per la stanza per continuare.",
+    "hintLevels": "Seleziona almeno un livello per continuare.",
+    "hintNameAndLevels": "Inserisci un nome per la stanza e seleziona almeno un livello."
   },
   "levelSelector": {
     "searchPlaceholder": "Cerca il nome del livello…",
@@ -172,7 +176,8 @@
     "noLevels": "Nessun livello trovato",
     "added": "Aggiunto",
     "confirmDelete": "Sei sicuro di voler eliminare questo livello?",
-    "play": "Gioca"
+    "play": "Gioca",
+    "randomLevels": "Casuale"
   },
   "levelCard": {
     "locked": "Livello {{id}} Bloccato",

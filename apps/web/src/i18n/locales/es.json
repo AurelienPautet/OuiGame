@@ -140,6 +140,7 @@
   "createRoom": {
     "title": "Crear Sala",
     "roomNamePlaceholder": "Nombre de la sala",
+    "defaultName": "Sala de {{name}}",
     "rounds": "Rondas",
     "creating": "Creando…",
     "createWithCount": "Crear Sala ({{count}} niveles)",
@@ -155,7 +156,10 @@
       "no_bot_spawns": "Cada nivel coop necesita al menos un enemigo.",
       "no_player_spawn": "Cada nivel coop necesita un punto de aparición de jugador.",
       "timeout": "El servidor no respondió. Inténtalo de nuevo."
-    }
+    },
+    "hintName": "Introduce un nombre de sala para continuar.",
+    "hintLevels": "Selecciona al menos un nivel para continuar.",
+    "hintNameAndLevels": "Introduce un nombre de sala y selecciona al menos un nivel."
   },
   "levelSelector": {
     "searchPlaceholder": "Buscar nivel…",
@@ -172,7 +176,8 @@
     "noLevels": "Sin niveles encontrados",
     "added": "Añadido",
     "confirmDelete": "¿Estás seguro de que quieres borrar este nivel?",
-    "play": "Jugar"
+    "play": "Jugar",
+    "randomLevels": "Aleatorio"
   },
   "levelCard": {
     "locked": "Nivel {{id}} Bloqueado",

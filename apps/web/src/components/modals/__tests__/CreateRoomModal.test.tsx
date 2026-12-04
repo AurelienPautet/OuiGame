@@ -113,6 +113,41 @@ describe("CreateRoomModal", () => {
     expect(create().disabled).toBe(true);
   });
 
+  it("prefills the room name from the player and hints that levels are missing", () => {
+    renderWithProviders(<CreateRoomModal />);
+    const name = screen.getByPlaceholderText(/room name/i) as HTMLInputElement;
+    expect(name.value).toBe("alice's room");
+    expect(screen.getByRole("status").textContent).toMatch(
+      /select at least one level/i
+    );
+
+    fireEvent.change(name, { target: { value: "   " } });
+    expect(screen.getByRole("status").textContent).toMatch(
+      /room name and select at least one level/i
+    );
+
+    fireEvent.click(screen.getByTestId("fake-level-selector"));
+    expect(screen.getByRole("status").textContent).toMatch(
+      /enter a room name to continue/i
+    );
+    const create = screen.getByRole("button", {
+      name: /create room/i,
+    }) as HTMLButtonElement;
+    expect(create.disabled).toBe(true);
+
+    fireEvent.change(name, { target: { value: "  Soirée  " } });
+    expect(screen.queryByRole("status")).toBeNull();
+    fireEvent.click(create);
+    expect(fakeSocket.emit).toHaveBeenCalledWith(
+      "new-room",
+      "Soirée",
+      10,
+      [7, 8],
+      "alice",
+      "ffa"
+    );
+  });
+
   it("room_create_failed re-enables the form and toasts the reason", () => {
     renderWithProviders(<CreateRoomModal />);
     const failHandler = fakeSocket.on.mock.calls.find(

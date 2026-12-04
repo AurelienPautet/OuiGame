@@ -9,6 +9,7 @@ import {
   Trash2,
   ArrowUp,
   ArrowDown,
+  Dices,
 } from "lucide-react";
 import { LevelCard } from "./LevelCard";
 import { hexToDataUrl, hasBotSpawns } from "../../utils/levelUtils";
@@ -24,6 +25,9 @@ interface SoloSelectorState {
   sortOrder: string;
   scrollTop: number;
 }
+
+// How many levels the room-mode "Random" button selects.
+const RANDOM_PICK_COUNT = 5;
 
 /**
  * LevelSelector - Reusable level selection component
@@ -225,6 +229,17 @@ export function LevelSelector({
     onPlay?.(levelId);
   };
 
+  // Room mode: replace the selection with a random handful of the levels the
+  // current filters show, so a room can be set up without browsing.
+  const pickRandomLevels = () => {
+    const pool = levels.map((level) => level.level_id);
+    for (let i = pool.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [pool[i], pool[j]] = [pool[j]!, pool[i]!];
+    }
+    setSelectedIds(pool.slice(0, RANDOM_PICK_COUNT));
+  };
+
   const toggleSortOrder = () => {
     setSortOrder((prev) => (prev === "asc" ? "desc" : "asc"));
   };
@@ -299,6 +314,16 @@ export function LevelSelector({
               )}
             </IconButton>
           </>
+        )}
+
+        {isMultiSelect && (
+          <Button
+            variant="blue"
+            onClick={pickRandomLevels}
+            disabled={isLoading || levels.length === 0}
+          >
+            <Dices size={20} /> {t("levelSelector.randomLevels")}
+          </Button>
         )}
 
         {mode === "myLevels" && onCreate && (
